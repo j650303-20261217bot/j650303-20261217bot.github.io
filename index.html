@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奇冰學院新人學習地圖</title>
+<meta name="claude:search" content="奇冰學院新人學習網站。頂部導覽分成首頁、學習地圖、課程中心、遊戲樂園、我的徽章五個分頁，可以看 30 天關卡地圖、冰淇淋進度、完成課程領經驗值與徽章，並玩洗手七步驟排序和客訴話術小遊戲。配色是草莓粉、薄荷綠和奶油黃，圓角貼紙風格，手機與電腦都能用。類似遊戲化的員工訓練網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left rail on desktop, bottom tab bar on phones; one scrolling home built from sticker-like cards. */
+:root{
+  color-scheme:light;
+  --cream:#FFF4E3; --card:#FFFFFF; --ink:#3A2748; --soft:#7B6A88; --line:#F0E2D0;
+  --berry:#E2306A; --berry-l:#FFE1EA; --mint:#12B58E; --mint-l:#D8F7EE;
+  --butter:#FFC83D; --butter-l:#FFF0C2; --sky:#2E9BEA; --sky-l:#DCEFFF;
+  --grape:#8463F0; --grape-l:#E9E2FF; --orange:#F2761F; --orange-l:#FFE5D0;
+  --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{min-height:100vh;display:flex;flex-direction:column}
+[data-page][hidden]{display:none!important}
+.rail{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:8px clamp(16px,3vw,36px);background:rgba(255,255,255,.95);border-bottom:2px solid var(--line);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{width:56px;height:auto;display:block;flex:none}
+.logo b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
+.logo small{font-size:11px;letter-spacing:.14em;color:var(--soft)}
+.nav{display:flex;gap:4px;flex:1;justify-content:center}
+.nav a{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font-weight:700;color:var(--soft);text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--butter-l);color:var(--ink)}
+.nav a[aria-current="true"]{background:var(--berry);color:#fff;box-shadow:0 3px 0 #B5204F}
+.nav .ic{font-size:17px}
+.rail-foot{display:flex;align-items:center;gap:10px;flex:none}
+.mini-me{display:flex;align-items:center;gap:8px;background:var(--butter-l);border-radius:999px;padding:6px 14px;font-size:13px;line-height:1.3;white-space:nowrap}
+.mini-me br{display:none}
+.mini-me b{font-size:15px}
+.link-btn{border:2px dashed var(--line);background:transparent;border-radius:12px;padding:8px;font-size:13px;color:var(--soft)}
+.link-btn:hover{border-color:var(--berry);color:var(--berry)}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px clamp(16px,3vw,36px) 60px;display:flex;flex-direction:column;gap:34px;min-width:0}
+@media (max-width:900px){
+  .rail{flex-wrap:wrap;gap:6px 12px;padding-top:8px;padding-bottom:6px}
+  .rail .logo-mark{width:44px}
+  .rail-foot{margin-left:auto}
+  .nav{order:3;flex:none;width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .nav a{padding:7px 14px;font-size:14px}
+}
+@media (max-width:520px){.mini-me span{display:none}}
+.foot{background:var(--card);border-top:2px solid var(--line);padding:28px clamp(16px,3vw,36px) 24px;margin-top:20px}
+.foot-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:24px;font-size:14px}
+.foot b{font-family:var(--display);font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+.foot p{color:var(--soft)}
+.foot-links{display:flex;flex-direction:column;gap:6px}
+.foot-links a{color:var(--ink);text-decoration:none;font-weight:700}
+.foot-links a:hover{color:var(--berry)}
+.foot .fine{font-size:13px;margin-bottom:10px}
+@media (max-width:820px){.foot-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="app">
+  <aside class="rail" aria-label="主選單">
+    <div class="logo"><div><b>奇冰學院</b><small>ACADEMY</small></div><img class="logo-mark" alt="ICEVER 天下奇冰" src="data:image/png;base64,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"></div>
+    <nav class="nav" id="nav" aria-label="網站導覽">
+      <a href="#home" data-go="home" aria-current="true"><span class="ic" aria-hidden="true">🏠</span>首頁</a>
+      <a href="#map" data-go="map"><span class="ic" aria-hidden="true">🗺️</span>學習地圖</a>
+      <a href="#courses" data-go="courses"><span class="ic" aria-hidden="true">📚</span>課程中心</a>
+      <a href="#games" data-go="games"><span class="ic" aria-hidden="true">🎮</span>遊戲樂園</a>
+      <a href="#badges" data-go="badges"><span class="ic" aria-hidden="true">🏅</span>我的徽章</a>
+    </nav>
+    <div class="rail-foot">
+      <div class="mini-me"><b id="railLevel">冰苗</b><br><span id="railStat">已完成 0 / 15 堂・0 XP</span></div>
+    </div>
+  </aside>
+
+  <main>
+
+<style>
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 320px;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 18px}
+.search:focus-within{border-color:var(--berry)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;padding:9px 0;color:var(--ink)}
+.search input:focus{outline:none}
+.xp-pill{display:flex;align-items:center;gap:8px;background:var(--butter);border-radius:999px;padding:8px 16px;font-weight:900;box-shadow:0 3px 0 #D9A21A;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;color:var(--soft)}
+.chip:hover{border-color:var(--berry);color:var(--berry)}
+.note{background:var(--butter-l);border-radius:14px;padding:10px 16px;font-size:14px}
+</style>
+<section id="home" data-page="home courses" aria-label="搜尋">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="topbar">
+      <label class="search"><span aria-hidden="true">🔍</span><span class="sr" style="position:absolute;left:-9999px">搜尋課程</span>
+        <input id="q" type="search" placeholder="搜尋課程、SOP、關鍵字" autocomplete="off"></label>
+      <div class="xp-pill" aria-live="polite"><span aria-hidden="true">⚡</span><span id="xpTop">0 XP</span></div>
+    </div>
+    <div class="chips" aria-label="熱門搜尋">
+      <button class="chip" data-q="洗手">洗手</button><button class="chip" data-q="客訴">客訴</button><button class="chip" data-q="草莓">草莓</button><button class="chip" data-q="外送">外送</button><button class="chip" data-q="薪資">薪資</button>
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:26px;padding:24px;box-shadow:0 6px 0 var(--line),0 14px 30px rgba(58,39,72,.06)}
+.welcome{position:relative;overflow:hidden;background:var(--berry-l);box-shadow:0 6px 0 #F7BBCB}
+.welcome::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:var(--butter);opacity:.55}
+.welcome>*{position:relative;z-index:1}
+.sticker{display:inline-block;background:var(--butter);color:var(--ink);font-weight:900;font-size:13px;padding:3px 12px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 2px 0 #D9A21A}
+.welcome h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:12px 0 8px}
+.welcome h1 em{font-style:normal;color:var(--berry)}
+.welcome p.lead{max-width:34em;color:#5a4768}
+.today{margin-top:18px;background:var(--card);border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.today .lbl{font-size:12px;font-weight:900;color:var(--berry);letter-spacing:.1em}
+.today .ttl{font-family:var(--display);font-size:20px;line-height:1.3}
+.today .meta{font-size:13px;color:var(--soft)}
+.today .txt{flex:1 1 220px;min-width:0}
+.btn{border:0;border-radius:14px;background:var(--berry);color:#fff;font-weight:900;padding:12px 20px;box-shadow:0 4px 0 #B5204F;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(1px);box-shadow:0 3px 0 #B5204F}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 #B5204F}
+.btn.mint{background:var(--mint);box-shadow:0 4px 0 #0B8767}
+.btn.mint:hover{box-shadow:0 3px 0 #0B8767}.btn.mint:active{box-shadow:0 0 0 #0B8767}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn[disabled]{background:#CFC4D6;box-shadow:0 4px 0 #B3A7BB;cursor:not-allowed}
+.cone-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--mint-l);box-shadow:0 6px 0 #B0E8D8}
+.cone-card svg{width:120px;height:180px}
+.pct{font-family:var(--display);font-size:42px;line-height:1}
+.pct small{font-size:20px}
+.lv{font-weight:900}
+.bar{width:100%;height:12px;border-radius:99px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;transition:width .5s}
+.cone-card .sub{font-size:13px;color:#2f6858}
+</style>
+<section class="hero" data-page="home" aria-label="歡迎與進度">
+  <div class="card welcome">
+    <span class="sticker">新人報到第 <span id="dayNum">1</span> 天</span>
+    <h1>Hi，<em id="lvName">冰苗</em>！<br>歡迎加入天下奇冰</h1>
+    <p class="lead">跟著 30 天學習地圖闖關，一步一步學會品牌、衛生、製作與服務。每個單元都能隨時回來複習。</p>
+    <div class="today">
+      <div class="txt">
+        <div class="lbl">今日任務</div>
+        <div class="ttl" id="todayTitle">食品安全與個人衛生</div>
+        <div class="meta" id="todayMeta">影片＋測驗・20 分鐘・完成 +30 XP</div>
+      </div>
+      <button class="btn" id="todayBtn" data-id="c1">完成這堂課</button>
+    </div>
+  </div>
+  <div class="card cone-card">
+    <svg viewBox="0 0 120 180" role="img" aria-label="學習進度冰淇淋">
+      <defs><clipPath id="fillClip"><rect id="fillRect" x="0" y="176" width="120" height="180"></rect></clipPath></defs>
+      <g fill="#E4D8EC">
+        <path d="M28 96 L60 176 L92 96 Z"></path><ellipse cx="60" cy="96" rx="40" ry="14"></ellipse><circle cx="60" cy="58" r="34"></circle>
+      </g>
+      <g clip-path="url(#fillClip)">
+        <path d="M28 96 L60 176 L92 96 Z" fill="#FFC83D"></path><path d="M42 110 L78 110 M50 130 L70 130" stroke="#E0A417" stroke-width="3" stroke-linecap="round"></path>
+        <ellipse cx="60" cy="96" rx="40" ry="14" fill="#FF7FA3"></ellipse><circle cx="60" cy="58" r="34" fill="#FF5C8A"></circle>
+        <circle cx="50" cy="48" r="5" fill="#fff" opacity=".6"></circle>
+      </g>
+    </svg>
+    <div class="pct"><span id="pct">0</span><small>%</small></div>
+    <div class="lv" id="lvLine">冰苗・0 XP</div>
+    <div class="bar" aria-hidden="true"><i id="xpBar" style="width: 0%;"></i></div>
+    <div class="sub" id="lvHint">再 100 XP 升級冰匠</div>
+    <div class="sub" id="doneLine">已完成 0 / 15 堂核心必修・檢核點 0 / 5</div>
+  </div>
+</section>
+
+<style>
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:26px}
+.sec-h p{color:var(--soft);font-size:14px}
+.colleges{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.col{border:0;text-align:left;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s}
+.col:hover{transform:translateY(-4px) rotate(-1deg)}
+.col .em{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:26px}
+.col h3{font-size:19px;margin-top:4px}
+.col p{font-size:13px;color:#4c3b5a}
+.col .tag{margin-top:auto;font-size:12px;font-weight:900;background:rgba(255,255,255,.8);border-radius:99px;padding:2px 10px;align-self:flex-start}
+.col .prog{height:6px;border-radius:9px;background:rgba(255,255,255,.7);overflow:hidden}
+.col .prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .4s}
+</style>
+<style>
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.quick a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 var(--line);transition:transform .15s}
+.quick a:hover{transform:translateY(-3px)}
+.quick .em{font-size:30px}
+.quick b{display:block;font-family:var(--display);font-weight:400;font-size:18px}
+.quick small{color:var(--soft);font-size:13px}
+</style>
+<section class="quick" data-page="home" aria-label="快速入口">
+  <a href="#map" data-go="map"><span class="em" aria-hidden="true">🗺️</span><span><b>學習地圖</b><small>看 30 天關卡進度</small></span></a>
+  <a href="#courses" data-go="courses"><span class="em" aria-hidden="true">📚</span><span><b>課程中心</b><small>17 堂課，搜尋與篩選</small></span></a>
+  <a href="#games" data-go="games"><span class="em" aria-hidden="true">🎮</span><span><b>遊戲樂園</b><small>邊玩邊記 SOP</small></span></a>
+  <a href="#badges" data-go="badges"><span class="em" aria-hidden="true">🏅</span><span><b>我的徽章</b><small>收集 6 枚徽章</small></span></a>
+</section>
+
+<section id="colleges" data-page="home" aria-label="六大學院">
+  <div class="sec-h"><h2>六大學院與結訓</h2><p>點一下學院，只看那個學院的課</p></div>
+  <div class="colleges" id="collegeGrid"><button class="col" data-col="brand" style="background:#FFD9E4;box-shadow:0 6px 0 #E2306A33"><span class="em" aria-hidden="true">🍓</span><h3>品牌文化</h3><p>認識品牌、歷史與價值觀</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 2 堂必修</span></button><button class="col" data-col="hr" style="background:#D5ECFF;box-shadow:0 6px 0 #2E9BEA33"><span class="em" aria-hidden="true">🗂️</span><h3>行政人資</h3><p>出勤、薪資、規章</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 2 堂必修</span></button><button class="col" data-col="food" style="background:#CBF5E8;box-shadow:0 6px 0 #12B58E33"><span class="em" aria-hidden="true">🧼</span><h3>食安衛生</h3><p>食品安全與清潔 SOP</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 3 堂必修</span></button><button class="col" data-col="store" style="background:#FFE0C8;box-shadow:0 6px 0 #F2761F33"><span class="em" aria-hidden="true">🛎️</span><h3>門市營運</h3><p>設備、收銀、外送</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 3 堂必修</span></button><button class="col" data-col="make" style="background:#E6DEFF;box-shadow:0 6px 0 #8463F033"><span class="em" aria-hidden="true">🍧</span><h3>產品製作</h3><p>冰品與熱湯品製作</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 2 堂必修＋2 堂當季</span></button><button class="col" data-col="serve" style="background:#FFEDB5;box-shadow:0 6px 0 #D9A21A33"><span class="em" aria-hidden="true">😊</span><h3>服務客訴</h3><p>服務話術與客訴</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 2 堂必修</span></button><button class="col" data-col="grad" style="background:#E9DDF0;box-shadow:0 6px 0 #3A274833"><span class="em" aria-hidden="true">🎓</span><h3>結訓</h3><p>綜合測驗與結訓證明</p><div class="prog" aria-hidden="true"><i style="width:0%"></i></div><span class="tag">0 / 1 堂必修</span></button></div>
+</section>
+
+<style>
+.map-wrap{overflow:hidden}
+.map-box{position:relative;width:100%}
+.map-box svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node:focus-visible circle.hit{stroke:var(--sky);stroke-width:4}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.day-detail{margin-top:14px;background:var(--cream);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.day-detail b{font-family:var(--display);font-weight:400;font-size:20px}
+.day-detail .s{font-size:14px;color:var(--soft);flex:1 1 220px}
+</style>
+<section id="map" data-page="map" aria-label="30 天學習地圖">
+  <div class="sec-h"><h2>30 天學習地圖</h2><p>每完成一堂必修，地圖就往前走兩天</p></div>
+  <div class="card map-wrap">
+    <div class="map-box" id="mapBox"><svg viewBox="0 0 1080 298" role="group" aria-label="30 天關卡地圖"><path d="M54 46 Q54 46 108 56 Q162 66 216 56 Q270 46 324 56 Q378 66 432 56 Q486 46 540 56 Q594 66 648 56 Q702 46 756 56 Q810 66 864 56 Q918 46 972 56 Q1026 66 1026 104 Q1026 142 972 152 Q918 162 864 152 Q810 142 756 152 Q702 162 648 152 Q594 142 540 152 Q486 162 432 152 Q378 142 324 152 Q270 162 216 152 Q162 142 108 152 Q54 162 54 200 Q54 238 108 248 Q162 258 216 248 Q270 238 324 248 Q378 258 432 248 Q486 238 540 248 Q594 258 648 248 Q702 238 756 248 Q810 258 864 248 Q918 238 972 248 T1026 258" fill="none" stroke="#E4D8EC" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"></path><g class="node" tabindex="0" role="button" data-day="1" aria-label="第 1 天，目前進度"><circle class="hit pulse" cx="54" cy="46" r="21" fill="#E2306A" stroke="#fff" stroke-width="4"></circle><text x="54" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Noto Sans TC,sans-serif">1</text><text x="54" y="92" text-anchor="middle" font-size="12" font-weight="900" fill="#E2306A" font-family="Noto Sans TC,sans-serif">你在這裡</text></g><g class="node" tabindex="0" role="button" data-day="2" aria-label="第 2 天，尚未解鎖"><circle class="hit" cx="162" cy="66" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="162" y="71" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">2</text></g><g class="node" tabindex="0" role="button" data-day="3" aria-label="第 3 天，師傅檢核點，尚未解鎖"><circle cx="270" cy="46" r="27" fill="#FFC83D" opacity=".9"></circle><circle class="hit" cx="270" cy="46" r="21" fill="#FFE79A" stroke="#fff" stroke-width="4"></circle><text x="270" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#8A6A00" font-family="Noto Sans TC,sans-serif">3</text><text x="270" y="15" text-anchor="middle" font-size="16">★</text></g><g class="node" tabindex="0" role="button" data-day="4" aria-label="第 4 天，尚未解鎖"><circle class="hit" cx="378" cy="66" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="378" y="71" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">4</text></g><g class="node" tabindex="0" role="button" data-day="5" aria-label="第 5 天，尚未解鎖"><circle class="hit" cx="486" cy="46" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="486" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">5</text></g><g class="node" tabindex="0" role="button" data-day="6" aria-label="第 6 天，尚未解鎖"><circle class="hit" cx="594" cy="66" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="594" y="71" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">6</text></g><g class="node" tabindex="0" role="button" data-day="7" aria-label="第 7 天，師傅檢核點，尚未解鎖"><circle cx="702" cy="46" r="27" fill="#FFC83D" opacity=".9"></circle><circle class="hit" cx="702" cy="46" r="21" fill="#FFE79A" stroke="#fff" stroke-width="4"></circle><text x="702" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#8A6A00" font-family="Noto Sans TC,sans-serif">7</text><text x="702" y="15" text-anchor="middle" font-size="16">★</text></g><g class="node" tabindex="0" role="button" data-day="8" aria-label="第 8 天，尚未解鎖"><circle class="hit" cx="810" cy="66" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="810" y="71" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">8</text></g><g class="node" tabindex="0" role="button" data-day="9" aria-label="第 9 天，尚未解鎖"><circle class="hit" cx="918" cy="46" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="918" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">9</text></g><g class="node" tabindex="0" role="button" data-day="10" aria-label="第 10 天，尚未解鎖"><circle class="hit" cx="1026" cy="66" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="1026" y="71" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">10</text></g><g class="node" tabindex="0" role="button" data-day="11" aria-label="第 11 天，尚未解鎖"><circle class="hit" cx="1026" cy="142" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="1026" y="147" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">11</text></g><g class="node" tabindex="0" role="button" data-day="12" aria-label="第 12 天，尚未解鎖"><circle class="hit" cx="918" cy="162" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="918" y="167" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">12</text></g><g class="node" tabindex="0" role="button" data-day="13" aria-label="第 13 天，尚未解鎖"><circle class="hit" cx="810" cy="142" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="810" y="147" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">13</text></g><g class="node" tabindex="0" role="button" data-day="14" aria-label="第 14 天，師傅檢核點，尚未解鎖"><circle cx="702" cy="162" r="27" fill="#FFC83D" opacity=".9"></circle><circle class="hit" cx="702" cy="162" r="21" fill="#FFE79A" stroke="#fff" stroke-width="4"></circle><text x="702" y="167" text-anchor="middle" font-size="16" font-weight="900" fill="#8A6A00" font-family="Noto Sans TC,sans-serif">14</text><text x="702" y="131" text-anchor="middle" font-size="16">★</text></g><g class="node" tabindex="0" role="button" data-day="15" aria-label="第 15 天，尚未解鎖"><circle class="hit" cx="594" cy="142" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="594" y="147" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">15</text></g><g class="node" tabindex="0" role="button" data-day="16" aria-label="第 16 天，尚未解鎖"><circle class="hit" cx="486" cy="162" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="486" y="167" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">16</text></g><g class="node" tabindex="0" role="button" data-day="17" aria-label="第 17 天，尚未解鎖"><circle class="hit" cx="378" cy="142" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="378" y="147" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">17</text></g><g class="node" tabindex="0" role="button" data-day="18" aria-label="第 18 天，尚未解鎖"><circle class="hit" cx="270" cy="162" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="270" y="167" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">18</text></g><g class="node" tabindex="0" role="button" data-day="19" aria-label="第 19 天，尚未解鎖"><circle class="hit" cx="162" cy="142" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="162" y="147" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">19</text></g><g class="node" tabindex="0" role="button" data-day="20" aria-label="第 20 天，尚未解鎖"><circle class="hit" cx="54" cy="162" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="54" y="167" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">20</text></g><g class="node" tabindex="0" role="button" data-day="21" aria-label="第 21 天，師傅檢核點，尚未解鎖"><circle cx="54" cy="238" r="27" fill="#FFC83D" opacity=".9"></circle><circle class="hit" cx="54" cy="238" r="21" fill="#FFE79A" stroke="#fff" stroke-width="4"></circle><text x="54" y="243" text-anchor="middle" font-size="16" font-weight="900" fill="#8A6A00" font-family="Noto Sans TC,sans-serif">21</text><text x="54" y="207" text-anchor="middle" font-size="16">★</text></g><g class="node" tabindex="0" role="button" data-day="22" aria-label="第 22 天，尚未解鎖"><circle class="hit" cx="162" cy="258" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="162" y="263" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">22</text></g><g class="node" tabindex="0" role="button" data-day="23" aria-label="第 23 天，尚未解鎖"><circle class="hit" cx="270" cy="238" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="270" y="243" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">23</text></g><g class="node" tabindex="0" role="button" data-day="24" aria-label="第 24 天，尚未解鎖"><circle class="hit" cx="378" cy="258" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="378" y="263" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">24</text></g><g class="node" tabindex="0" role="button" data-day="25" aria-label="第 25 天，尚未解鎖"><circle class="hit" cx="486" cy="238" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="486" y="243" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">25</text></g><g class="node" tabindex="0" role="button" data-day="26" aria-label="第 26 天，尚未解鎖"><circle class="hit" cx="594" cy="258" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="594" y="263" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">26</text></g><g class="node" tabindex="0" role="button" data-day="27" aria-label="第 27 天，尚未解鎖"><circle class="hit" cx="702" cy="238" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="702" y="243" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">27</text></g><g class="node" tabindex="0" role="button" data-day="28" aria-label="第 28 天，尚未解鎖"><circle class="hit" cx="810" cy="258" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="810" y="263" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">28</text></g><g class="node" tabindex="0" role="button" data-day="29" aria-label="第 29 天，尚未解鎖"><circle class="hit" cx="918" cy="238" r="21" fill="#E4D8EC" stroke="#fff" stroke-width="4"></circle><text x="918" y="243" text-anchor="middle" font-size="16" font-weight="900" fill="#8F7F9C" font-family="Noto Sans TC,sans-serif">29</text></g><g class="node" tabindex="0" role="button" data-day="30" aria-label="第 30 天，師傅檢核點，尚未解鎖"><circle cx="1026" cy="258" r="27" fill="#FFC83D" opacity=".9"></circle><circle class="hit" cx="1026" cy="258" r="21" fill="#FFE79A" stroke="#fff" stroke-width="4"></circle><text x="1026" y="263" text-anchor="middle" font-size="16" font-weight="900" fill="#8A6A00" font-family="Noto Sans TC,sans-serif">30</text><text x="1026" y="227" text-anchor="middle" font-size="16">★</text></g></svg></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--mint)"></i>已通關</span>
+      <span><i class="dot" style="background:var(--berry)"></i>你在這裡</span>
+      <span><i class="dot" style="background:#E4D8EC"></i>尚未解鎖</span>
+      <span><i class="dot" style="background:var(--butter)"></i>師傅檢核點</span>
+    </div>
+    <div class="day-detail" id="dayDetail" aria-live="polite"><b>第 1 天</b><span class="pill" style="background:var(--butter-l)">食安與品牌入門</span><span class="s">今天在這一關。今日任務：「食品安全與個人衛生」。</span></div>
+  </div>
+</section>
+
+<style>
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.lesson{background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 5px 0 var(--line);border-top:8px solid var(--c)}
+.lesson .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:900;padding:2px 10px;border-radius:99px;background:var(--cl);color:var(--ink)}
+.pill.must{background:var(--berry);color:#fff}
+.lesson h3{font-size:18px;line-height:1.35}
+.lesson p{font-size:14px;color:var(--soft);flex:1}
+.lesson .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft)}
+.lesson .btn{padding:8px 14px;font-size:14px}
+.lesson.done{opacity:.92}
+.lesson.done .btn{background:var(--mint);box-shadow:0 4px 0 #0B8767}
+.empty{padding:26px;text-align:center;color:var(--soft);background:var(--card);border-radius:22px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter-row .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+</style>
+<section id="courses" data-page="courses" aria-label="課程中心">
+  <div class="sec-h"><h2>課程中心</h2><p id="courseCount">共 17 堂課（含 2 堂當季）</p></div>
+  <div class="filter-row" id="filters"><button class="chip" data-f="all" aria-pressed="false">全部</button><button class="chip" data-f="must" aria-pressed="false">本週必修</button><button class="chip" data-f="brand" aria-pressed="false">品牌文化</button><button class="chip" data-f="hr" aria-pressed="false">行政人資</button><button class="chip" data-f="food" aria-pressed="false">食安衛生</button><button class="chip" data-f="store" aria-pressed="false">門市營運</button><button class="chip" data-f="make" aria-pressed="false">產品製作</button><button class="chip" data-f="serve" aria-pressed="false">服務客訴</button><button class="chip" data-f="grad" aria-pressed="false">結訓</button></div>
+  <div class="lessons" id="lessonGrid"><div class="empty">找不到符合的課程，換個關鍵字試試。</div></div>
+</section>
+
+<style>
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.game{border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:8px;color:var(--ink);min-height:230px}
+.game .big{font-size:44px;line-height:1}
+.game h3{font-size:22px}
+.game p{font-size:14px;flex:1}
+.game .best{font-size:13px;font-weight:700}
+.g1{background:var(--sky-l);box-shadow:0 6px 0 #B5D8F5}
+.g2{background:var(--orange-l);box-shadow:0 6px 0 #F5C9A3}
+.g3{background:var(--grape-l);box-shadow:0 6px 0 #CFC2F7}
+.daily-opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.daily-opts button{border:2px solid transparent;background:#fff;border-radius:12px;padding:8px 12px;text-align:left;font-size:14px;font-weight:500}
+.daily-opts button:hover:not([disabled]){border-color:var(--grape)}
+.daily-opts .ok{background:var(--mint-l);border-color:var(--mint)}
+.daily-opts .no{background:var(--berry-l);border-color:var(--berry)}
+</style>
+<section id="games" data-page="games" aria-label="遊戲樂園">
+  <div class="sec-h"><h2>遊戲樂園</h2><p>邊玩邊記，玩過就能拿徽章和 XP</p></div>
+  <div class="games">
+    <div class="game g1"><div class="big" aria-hidden="true">🧼</div><h3>洗手七步驟排序</h3><p>七個步驟全部打亂了。照正確順序一個一個點，錯 3 次就要重來。</p><div class="best" id="best1">還沒挑戰過</div><button class="btn" data-game="wash">開始挑戰</button></div>
+    <div class="game g2"><div class="big" aria-hidden="true">💬</div><h3>客訴話術選擇題</h3><p>5 個客人情境，選出最好的回應。把客人滿意度拉到 80 分以上。</p><div class="best" id="best2">還沒挑戰過</div><button class="btn" data-game="smile" style="background:var(--orange);box-shadow:0 4px 0 #B8530A">開始挑戰</button></div>
+    <div class="game g3"><div class="big" aria-hidden="true">🎯</div><h3>每日一題</h3><p id="dailyQ">載入中…</p><div class="daily-opts" id="dailyOpts"></div><div class="best" id="dailyMsg"></div></div>
+  </div>
+</section>
+
+<style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.badge{background:var(--card);border-radius:22px;padding:16px 12px;text-align:center;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:4px}
+.badge .medal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--butter);box-shadow:0 4px 0 #D9A21A;transform:rotate(-5deg)}
+.badge.locked .medal{background:#E4D8EC;box-shadow:0 4px 0 #CDBFD8;filter:grayscale(1);opacity:.7}
+.badge b{font-size:15px}
+.badge small{font-size:12px;color:var(--soft);line-height:1.4}
+</style>
+<section id="badges" data-page="badges" aria-label="我的徽章">
+  <div class="sec-h"><h2>我的徽章</h2><p id="badgeCount">0 / 6 已收集</p></div>
+  <div class="badges" id="badgeGrid"><div class="badge locked"><div class="medal" aria-hidden="true">🌱</div><b>初來乍到</b><small>未解鎖・完成第 1 堂課</small></div><div class="badge locked"><div class="medal" aria-hidden="true">🧼</div><b>洗手達人</b><small>未解鎖・通關洗手七步驟排序</small></div><div class="badge locked"><div class="medal" aria-hidden="true">⚡</div><b>手腳俐落</b><small>未解鎖・洗手遊戲 25 秒內零失誤</small></div><div class="badge locked"><div class="medal" aria-hidden="true">😇</div><b>微笑天使</b><small>未解鎖・客訴話術拿到 80 分以上</small></div><div class="badge locked"><div class="medal" aria-hidden="true">🛡️</div><b>食安守護者</b><small>未解鎖・完成 3 堂食安衛生必修</small></div><div class="badge locked"><div class="medal" aria-hidden="true">👑</div><b>天下奇冰</b><small>未解鎖・完成全部 15 堂核心必修</small></div></div>
+</section>
+
+<style>
+.news{display:flex;flex-direction:column;gap:0;padding:8px 24px}
+.news-i{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:2px dashed var(--line)}
+.news-i:last-child{border-bottom:0}
+.news-i time{font-family:var(--display);font-size:18px;color:var(--berry);min-width:54px}
+.new{background:var(--berry);color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+</style>
+<section id="news" data-page="home" aria-label="公告與更新">
+  <div class="sec-h"><h2>公告與更新</h2></div>
+  <div class="card news">
+    <div class="news-i"><time>12/16</time><p><span class="new">NEW</span>草莓季開跑：新品項製作課已上架（c10）</p></div>
+    <div class="news-i"><time>12/10</time><p>冬季熱湯品備料 SOP 更新，請店長協助確認</p></div>
+    <div class="news-i"><time>12/01</time><p>新人 30 天學習計畫改版，加入師傅檢核</p></div>
+  </div>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="foot-in">
+      <div><b>奇冰學院</b><p>天下奇冰新人學習平台。跟著 30 天學習地圖，學會品牌、衛生、製作與服務。</p></div>
+      <nav class="foot-links" aria-label="頁尾導覽">
+        <a href="#home" data-go="home">首頁</a><a href="#map" data-go="map">學習地圖</a><a href="#courses" data-go="courses">課程中心</a><a href="#games" data-go="games">遊戲樂園</a><a href="#badges" data-go="badges">我的徽章</a>
+      </nav>
+      <div>
+        <p class="fine">課程名稱、小遊戲題目與話術為示範內容，正式上線前請由總部與各店長替換成實際 SOP、影片與測驗。學習進度只儲存在這台裝置的瀏覽器。</p>
+        <button class="link-btn" id="reset">重設我的進度</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(58,39,72,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.sheet{background:var(--cream);border-radius:28px;width:min(640px,100%);max-height:calc(100% - 8px);overflow:auto;padding:22px;position:relative}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.sheet-h h2{font-size:24px}
+.x{border:0;background:var(--card);border-radius:50%;width:40px;height:40px;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--card);border-radius:12px;padding:4px 12px;font-weight:900;font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.slot{aspect-ratio:1/1.1;border-radius:12px;border:2px dashed #D9C9BA;display:grid;place-items:center;font-family:var(--display);font-size:24px;background:rgba(255,255,255,.5);color:#BBA}
+.slot.on{background:var(--mint);border:2px solid var(--mint);color:#fff;animation:pop .25s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.step{border:0;background:var(--card);border-radius:16px;padding:12px;text-align:left;font-size:14px;font-weight:500;box-shadow:0 4px 0 var(--line);min-height:62px}
+.step:hover:not([disabled]){transform:translateY(-2px)}
+.step[disabled]{opacity:.25;cursor:default}
+.shake{animation:shake .35s;background:var(--berry-l)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.result{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding:8px 0}
+.result .big{font-size:56px;line-height:1}
+.result h3{font-size:26px}
+.mnemonic{background:var(--butter-l);border-radius:14px;padding:10px 14px;font-size:14px;text-align:left}
+.face{font-size:64px;text-align:center;line-height:1}
+.cust{background:var(--card);border-radius:18px;padding:14px 16px;margin:8px 0 12px;font-size:17px;font-weight:700}
+.sat{height:16px;border-radius:99px;background:#fff;overflow:hidden;margin-bottom:12px}
+.sat i{display:block;height:100%;background:linear-gradient(90deg,var(--berry),var(--butter),var(--mint));background-size:300px 100%;transition:width .4s;width:50%}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2px solid transparent;background:var(--card);border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;box-shadow:0 4px 0 var(--line)}
+.opt:hover:not([disabled]){border-color:var(--orange)}
+.opt.good{background:var(--mint-l);border-color:var(--mint)}
+.opt.mid{background:var(--butter-l);border-color:var(--butter)}
+.opt.bad{background:var(--berry-l);border-color:var(--berry)}
+.fb{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:14px}
+.hearts{letter-spacing:2px}
+</style>
+<div class="modal" id="modal" hidden="">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="sheet">
+    <div class="sheet-h"><h2 id="mTitle"></h2><button class="x" id="mClose" aria-label="關閉">✕</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<style>
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:900;border-radius:99px;padding:10px 22px;opacity:0;pointer-events:none;transition:.3s;z-index:60;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:821px){.toast{bottom:32px}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- data ---------- */
+var COLLEGES=[
+ {k:"brand",name:"品牌文化",desc:"認識品牌、歷史與價值觀",em:"🍓",bg:"#FFD9E4",c:"#E2306A",req:2,seasonal:0},
+ {k:"hr",name:"行政人資",desc:"出勤、薪資、規章",em:"🗂️",bg:"#D5ECFF",c:"#2E9BEA",req:2,seasonal:0},
+ {k:"food",name:"食安衛生",desc:"食品安全與清潔 SOP",em:"🧼",bg:"#CBF5E8",c:"#12B58E",req:3,seasonal:0},
+ {k:"store",name:"門市營運",desc:"設備、收銀、外送",em:"🛎️",bg:"#FFE0C8",c:"#F2761F",req:3,seasonal:0},
+ {k:"make",name:"產品製作",desc:"冰品與熱湯品製作",em:"🍧",bg:"#E6DEFF",c:"#8463F0",req:2,seasonal:2},
+ {k:"serve",name:"服務客訴",desc:"服務話術與客訴",em:"😊",bg:"#FFEDB5",c:"#D9A21A",req:2,seasonal:0},
+ {k:"grad",name:"結訓",desc:"綜合測驗與結訓證明",em:"🎓",bg:"#E9DDF0",c:"#3A2748",req:1,seasonal:0}
+];
+var L=[
+ {id:"c1",col:"food",t:"食品安全與個人衛生",d:"洗手時機、健康回報、生熟食分離，Day 1 上工前必修。",kind:"影片＋測驗",min:20,q:3,must:1},
+ {id:"c2",col:"brand",t:"吃了會幸福的冰：品牌故事",d:"從中壢夜市到桃園 8 家門市，認識我們為什麼做這碗冰。",kind:"影片＋測驗",min:12,q:3,must:1},
+ {id:"c3",col:"brand",t:"8 家門市與組織介紹",d:"認識各門市位置、店長與總部各部門的聯絡方式。",kind:"文件",min:10,q:0,must:1},
+ {id:"c4",col:"food",t:"清潔消毒 SOP",d:"開店、營業中、打烊三個時段的清潔重點與消毒濃度。",kind:"影片＋測驗",min:15,q:3,must:1},
+ {id:"c5",col:"food",t:"冷藏冷凍溫度管理",d:"食材進貨驗收、存放溫度與先進先出。",kind:"文件＋測驗",min:12,q:3,must:1},
+ {id:"c6",col:"hr",t:"出勤與請假規則",d:"打卡、排班、請假與調班怎麼申請。",kind:"文件",min:8,q:0,must:1},
+ {id:"c7",col:"hr",t:"薪資與勞健保說明",d:"薪資結算日、加班計算與勞健保說明。",kind:"文件",min:10,q:0,must:1},
+ {id:"c8",col:"store",t:"設備開關機與日常保養",d:"剉冰機、冷凍櫃與煮湯設備的安全操作。",kind:"影片＋測驗",min:18,q:3,must:1},
+ {id:"c9",col:"store",t:"收銀與付款流程",d:"點餐、收銀、各種付款方式與日結。",kind:"影片",min:15,q:0,must:1},
+ {id:"c10",col:"make",t:"草莓季新品製作",d:"當季限定：草莓冰的備料、份量與擺盤。",kind:"影片",min:14,q:0,must:0},
+ {id:"c11",col:"make",t:"冬季熱湯品備料",d:"當季限定：熱湯品備料、保溫與出餐溫度。",kind:"文件",min:10,q:0,must:0},
+ {id:"c12",col:"store",t:"外送平台接單流程",d:"外送平台接單、出餐核對與包裝。",kind:"影片",min:12,q:0,must:1},
+ {id:"c13",col:"make",t:"基礎冰品製作",d:"剉冰、配料與糖水的標準份量。",kind:"影片＋師傅檢核",min:25,q:3,must:1},
+ {id:"c14",col:"make",t:"熱湯品製作",d:"熱湯品的熬煮、調味與出餐。",kind:"影片＋師傅檢核",min:25,q:3,must:1},
+ {id:"c15",col:"serve",t:"招呼與點餐話術",d:"親切招呼、推薦與確認訂單。",kind:"影片",min:12,q:0,must:1},
+ {id:"c16",col:"serve",t:"客訴處理五步驟",d:"傾聽、道歉、處理、確認、回報，附情境演練。",kind:"影片＋測驗",min:18,q:3,must:1},
+ {id:"c17",col:"grad",t:"綜合測驗與結訓",d:"一次檢視 30 天所學，通過後領結訓證明。",kind:"測驗",min:30,q:20,must:1}
+];
+var CORE=L.filter(function(x){return x.must});           // 15 lessons
+var CHECK=[3,7,14,21,30];
+var PHASES=[[1,3,"食安與品牌入門"],[4,7,"門市與行政基礎"],[8,14,"產品製作練習"],[15,21,"服務與客訴實戰"],[22,29,"當季品項與複習"],[30,30,"結訓日"]];
+var BADGES=[
+ {k:"first",n:"初來乍到",d:"完成第 1 堂課",e:"🌱"},
+ {k:"wash",n:"洗手達人",d:"通關洗手七步驟排序",e:"🧼"},
+ {k:"fast",n:"手腳俐落",d:"洗手遊戲 25 秒內零失誤",e:"⚡"},
+ {k:"smile",n:"微笑天使",d:"客訴話術拿到 80 分以上",e:"😇"},
+ {k:"food3",n:"食安守護者",d:"完成 3 堂食安衛生必修",e:"🛡️"},
+ {k:"grad",n:"天下奇冰",d:"完成全部 15 堂核心必修",e:"👑"}
+];
+var LEVELS=[[0,"冰苗"],[100,"冰匠"],[250,"冰王"]];
+
+/* ---------- state ---------- */
+var KEY="qibing-v4";
+var S=null;
+function blank(){return {done:[],xp:0,badges:[],best1:null,best2:null,daily:""}}
+function loadLS(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.done)return o}}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot){hot.snapshot(function(){return S})}
+function start(d){S=(d&&d.done)?d:loadLS();render()}
+if(hot&&hot.ready){hot.ready(start)}else{start(null)}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colOf(k){return COLLEGES.filter(function(c){return c.k===k})[0]}
+function doneCore(){return CORE.filter(function(x){return S.done.indexOf(x.id)>-1}).length}
+function curDay(){return Math.min(30,1+doneCore()*2)}
+function level(){var n=LEVELS[0],i=0;LEVELS.forEach(function(l,j){if(S.xp>=l[0]){n=l;i=j}});return {name:n[1],i:i,next:LEVELS[i+1]}}
+function nextLesson(){return CORE.filter(function(x){return S.done.indexOf(x.id)<0})[0]}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2000)}
+function addXP(n,why){
+  var before=level().i;S.xp+=n;
+  var after=level();
+  toast("+"+n+" XP"+(why?"・"+why:""));
+  if(after.i>before){setTimeout(function(){toast("升級了！你現在是「"+after.name+"」");confetti()},900)}
+}
+function giveBadge(k){
+  if(S.badges.indexOf(k)>-1)return false;
+  S.badges.push(k);
+  var b=BADGES.filter(function(x){return x.k===k})[0];
+  setTimeout(function(){toast("獲得徽章：「"+b.n+"」");confetti()},700);
+  return true;
+}
+function checkBadges(){
+  var n=S.done.length;
+  if(n>=1)giveBadge("first");
+  var food=CORE.filter(function(x){return x.col==="food"&&S.done.indexOf(x.id)>-1}).length;
+  if(food>=3)giveBadge("food3");
+  if(doneCore()>=15)giveBadge("grad");
+}
+
+/* ---------- confetti ---------- */
+var cv=$("#fx"),cx=cv.getContext("2d"),parts=[],raf=0;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function confetti(){
+  if(reduce)return;
+  cv.width=innerWidth;cv.height=innerHeight;
+  var cols=["#E2306A","#FFC83D","#12B58E","#2E9BEA","#8463F0","#F2761F"];
+  for(var i=0;i<90;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:5+Math.random()*7,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:0});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.life<110&&p.y<cv.height+20});
+  parts.forEach(function(p){p.life++;p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  if(parts.length)raf=requestAnimationFrame(tick);else{raf=0;cx.clearRect(0,0,cv.width,cv.height)}
+}
+
+/* ---------- render ---------- */
+var filter="all",query="";
+function render(){
+  var n=doneCore(),pct=Math.round(n/15*100),lv=level(),day=curDay();
+  $("#pct").textContent=pct;
+  $("#fillRect").setAttribute("y",String(176-(176-22)*pct/100));
+  $("#lvName").textContent=lv.name;$("#railLevel").textContent=lv.name;
+  $("#lvLine").textContent=lv.name+"・"+S.xp+" XP";
+  $("#xpTop").textContent=S.xp+" XP";
+  var base=LEVELS[lv.i][0];
+  if(lv.next){$("#xpBar").style.width=Math.round((S.xp-base)/(lv.next[0]-base)*100)+"%";$("#lvHint").textContent="再 "+(lv.next[0]-S.xp)+" XP 升級"+lv.next[1]}
+  else{$("#xpBar").style.width="100%";$("#lvHint").textContent="你已經是最高等級"}
+  var cps=CHECK.filter(function(d){return d<day}).length;
+  $("#doneLine").textContent="已完成 "+n+" / 15 堂核心必修・檢核點 "+cps+" / 5";
+  $("#railStat").textContent="已完成 "+n+" / 15 堂・"+S.xp+" XP";
+  $("#dayNum").textContent=day;
+  var nx=nextLesson(),tb=$("#todayBtn");
+  if(nx){$("#todayTitle").textContent=nx.t;$("#todayMeta").textContent=nx.kind+"・"+nx.min+" 分鐘・完成 +30 XP";tb.textContent="完成這堂課";tb.disabled=false;tb.dataset.id=nx.id}
+  else{$("#todayTitle").textContent="全部核心必修完成了！";$("#todayMeta").textContent="去遊戲樂園玩玩，或回頭複習";tb.textContent="已全部完成";tb.disabled=true}
+  renderColleges();renderMap();renderLessons();renderBadges();renderGames();renderDaily();
+  save();
+}
+function renderColleges(){
+  $("#collegeGrid").innerHTML=COLLEGES.map(function(c){
+    var core=CORE.filter(function(x){return x.col===c.k}),d=core.filter(function(x){return S.done.indexOf(x.id)>-1}).length;
+    return '<button class="col" data-col="'+c.k+'" style="background:'+c.bg+';box-shadow:0 6px 0 '+c.c+'33"><span class="em" aria-hidden="true">'+c.em+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="prog" aria-hidden="true"><i style="width:'+Math.round(d/c.req*100)+'%"></i></div><span class="tag">'+d+' / '+c.req+' 堂必修'+(c.seasonal?'＋'+c.seasonal+' 堂當季':'')+'</span></button>';
+  }).join("");
+}
+function renderLessons(){
+  var f=$("#filters");
+  var opts=[["all","全部"],["must","本週必修"]].concat(COLLEGES.map(function(c){return [c.k,c.name]}));
+  f.innerHTML=opts.map(function(o){return '<button class="chip" data-f="'+o[0]+'" aria-pressed="'+(filter===o[0])+'">'+o[1]+'</button>'}).join("");
+  var list=L.filter(function(x){
+    if(filter==="must"){if(!(x.must&&S.done.indexOf(x.id)<0))return false}
+    else if(filter!=="all"&&x.col!==filter)return false;
+    if(query){var hay=(x.t+x.d+colOf(x.col).name).toLowerCase();if(hay.indexOf(query.toLowerCase())<0)return false}
+    return true;
+  });
+  if(filter==="must")list=list.slice(0,3);
+  $("#courseCount").textContent=query?("搜尋「"+query+"」找到 "+list.length+" 堂"):(filter==="must"?"接下來該上的 3 堂":"共 "+L.length+" 堂課（含 2 堂當季）");
+  $("#lessonGrid").innerHTML=list.length?list.map(function(x){
+    var c=colOf(x.col),dn=S.done.indexOf(x.id)>-1;
+    return '<article class="lesson'+(dn?' done':'')+'" style="--c:'+c.c+';--cl:'+c.bg+'"><div class="top"><span class="pill">'+c.name+'</span>'+(x.must?'<span class="pill must">必修</span>':'<span class="pill">當季</span>')+(x.q?'<span class="pill">含測驗・'+x.q+' 題</span>':'')+'</div><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p><div class="foot"><span>'+x.kind+'・'+x.min+' 分鐘</span><button class="btn" data-lesson="'+x.id+'">'+(dn?'已完成 ✓':'完成 +30 XP')+'</button></div></article>';
+  }).join(""):'<div class="empty">找不到符合的課程，換個關鍵字試試。</div>';
+}
+function renderBadges(){
+  $("#badgeCount").textContent=S.badges.length+" / "+BADGES.length+" 已收集";
+  $("#badgeGrid").innerHTML=BADGES.map(function(b){
+    var on=S.badges.indexOf(b.k)>-1;
+    return '<div class="badge'+(on?'':' locked')+'"><div class="medal" aria-hidden="true">'+b.e+'</div><b>'+b.n+'</b><small>'+(on?'已獲得':'未解鎖')+'・'+b.d+'</small></div>';
+  }).join("");
+}
+function renderGames(){
+  $("#best1").textContent=S.best1?("最佳成績："+S.best1+" 分"):"還沒挑戰過";
+  $("#best2").textContent=S.best2!==null&&S.best2!==undefined?("最高滿意度："+S.best2+" 分"):"還沒挑戰過";
+}
+
+/* ---------- quest map ---------- */
+var sel=null,mapW=0;
+function renderMap(){
+  var box=$("#mapBox"),W=box.clientWidth||900;
+  var cols=W<600?5:10,rows=30/cols,dx=W/cols,dy=W<600?84:96,H=rows*dy+10,day=curDay();
+  var pts=[];
+  for(var i=0;i<30;i++){
+    var r=Math.floor(i/cols),c=i%cols;if(r%2)c=cols-1-c;
+    pts.push([dx*c+dx/2,r*dy+dy/2+8+(i%2?10:-10)]);
+  }
+  function pathOf(a,b){
+    var d="M"+pts[a][0]+" "+pts[a][1];
+    for(var i=a+1;i<=b;i++){var p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;d+=" Q"+p[0]+" "+p[1]+" "+mx+" "+my}
+    if(b>a)d+=" T"+pts[b][0]+" "+pts[b][1];
+    return d;
+  }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="30 天關卡地圖">';
+  s+='<path d="'+pathOf(0,29)+'" fill="none" stroke="#E4D8EC" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>';
+  if(day>1)s+='<path d="'+pathOf(0,day-1)+'" fill="none" stroke="#12B58E" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>';
+  for(var k=0;k<30;k++){
+    var d=k+1,p=pts[k],isCP=CHECK.indexOf(d)>-1,state=d<day?"done":(d===day?"cur":"lock");
+    var fill=state==="done"?"#12B58E":(state==="cur"?"#E2306A":(isCP?"#FFE79A":"#E4D8EC"));
+    var tx=state==="lock"&&!isCP?"#8F7F9C":(isCP&&state==="lock"?"#8A6A00":"#fff");
+    s+='<g class="node" tabindex="0" role="button" data-day="'+d+'" aria-label="第 '+d+' 天'+(isCP?'，師傅檢核點':'')+'，'+(state==="done"?"已通關":state==="cur"?"目前進度":"尚未解鎖")+'">';
+    if(isCP)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(W<600?24:27)+'" fill="#FFC83D" opacity=".9"/>';
+    s+='<circle class="hit'+(state==="cur"?' pulse':'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(W<600?18:21)+'" fill="'+fill+'" stroke="#fff" stroke-width="4"/>';
+    s+='<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="'+(W<600?14:16)+'" font-weight="900" fill="'+tx+'" font-family="Noto Sans TC,sans-serif">'+(state==="done"?"✓":d)+'</text>';
+    if(isCP)s+='<text x="'+p[0]+'" y="'+(p[1]-(W<600?27:31))+'" text-anchor="middle" font-size="16">★</text>';
+    if(state==="cur")s+='<text x="'+p[0]+'" y="'+(p[1]+(W<600?42:46))+'" text-anchor="middle" font-size="12" font-weight="900" fill="#E2306A" font-family="Noto Sans TC,sans-serif">你在這裡</text>';
+    s+='</g>';
+  }
+  s+='</svg>';
+  box.innerHTML=s;mapW=W;
+  showDay(sel||day);
+}
+function showDay(d){
+  sel=d;var day=curDay(),ph=PHASES.filter(function(p){return d>=p[0]&&d<=p[1]})[0],isCP=CHECK.indexOf(d)>-1;
+  var st=d<day?"已通關":(d===day?"今天在這一關":"還沒解鎖");
+  var tip=d===day?(nextLesson()?"今日任務：「"+nextLesson().t+"」":"全部必修完成"):(d<day?"可以回課程中心複習":"先完成前面的課程就會解鎖");
+  $("#dayDetail").innerHTML='<b>第 '+d+' 天</b><span class="pill" style="background:var(--butter-l)">'+ph[2]+'</span>'+(isCP?'<span class="pill must">★ 師傅檢核點</span>':'')+'<span class="s">'+st+'。'+tip+(isCP?'，這天要請師傅或店長現場檢核。':'。')+'</span>';
+}
+
+/* ---------- daily question ---------- */
+var DQ=[
+ {q:"生食和熟食的砧板可以共用嗎？",o:["可以，洗乾淨就好","不行，要分開使用","只有冰品可以共用"],a:1},
+ {q:"洗手時間，從搓揉到沖水至少要多久？",o:["5 秒","10 秒","20 秒以上"],a:2},
+ {q:"身體不舒服或腹瀉時，上工前該怎麼做？",o:["戴口罩繼續上工","先回報店長","喝水休息一下就好"],a:1},
+ {q:"冷藏食材取用時要遵守哪個原則？",o:["先進先出","新的先用","看心情"],a:0}
+];
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dayIndex(){var d=new Date();return (d.getFullYear()*372+d.getMonth()*31+d.getDate())%DQ.length}
+function renderDaily(){
+  var q=DQ[dayIndex()],answered=S.daily===todayStr();
+  $("#dailyQ").textContent=q.q;
+  $("#dailyOpts").innerHTML=q.o.map(function(t,i){return '<button data-dq="'+i+'"'+(answered?' disabled':'')+(answered&&i===q.a?' class="ok"':'')+'>'+t+'</button>'}).join("");
+  $("#dailyMsg").textContent=answered?"今天已經答過了，明天再來。":"答對 +10 XP";
+}
+
+/* ---------- modal & games ---------- */
+var lastFocus=null,timer=0;
+function openModal(title,html){
+  lastFocus=document.activeElement;
+  $("#mTitle").textContent=title;$("#mBody").innerHTML=html;$("#modal").hidden=false;$("#mClose").focus();
+}
+function closeModal(){clearInterval(timer);$("#modal").hidden=true;$("#mBody").innerHTML="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$("#mClose").addEventListener("click",closeModal);
+$("#modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#modal").hidden)closeModal()});
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* game 1: wash steps */
+var STEPS=[["內","手心對手心，搓揉"],["外","手背搓揉，兩手交換"],["夾","十指交叉，搓洗指縫"],["弓","彎起手指，搓洗指背"],["大","握住拇指，旋轉搓洗"],["立","指尖在掌心畫圈"],["腕","搓洗手腕，兩手交換"]];
+function washGame(){
+  var next=0,miss=0,t0=Date.now(),over=false;
+  var order=shuffle([0,1,2,3,4,5,6]);
+  openModal("洗手七步驟排序",
+   '<p style="margin-bottom:10px;font-size:14px">先沾濕雙手、擦上肥皂，然後依序點出七個搓洗步驟。</p>'+
+   '<div class="stats"><span class="stat">⏱ <span id="wT">0</span> 秒</span><span class="stat hearts" id="wH">❤️❤️❤️</span><span class="stat" id="wN">第 1 步</span></div>'+
+   '<div class="slots" id="wS">'+STEPS.map(function(_,i){return '<div class="slot" aria-hidden="true">'+(i+1)+'</div>'}).join("")+'</div>'+
+   '<div class="cards" id="wC">'+order.map(function(i){return '<button class="step" data-i="'+i+'">'+STEPS[i][1]+'</button>'}).join("")+'</div>');
+  timer=setInterval(function(){if(!over)$("#wT").textContent=Math.floor((Date.now()-t0)/1000)},250);
+  $("#wC").addEventListener("click",function(e){
+    var b=e.target.closest(".step");if(!b||b.disabled||over)return;
+    var i=+b.dataset.i;
+    if(i===next){
+      var slot=$$("#wS .slot")[next];slot.textContent=STEPS[i][0];slot.classList.add("on");b.disabled=true;next++;
+      $("#wN").textContent=next<7?"第 "+(next+1)+" 步":"完成";
+      if(next===7)finish(true);
+    }else{
+      miss++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+      $("#wH").textContent="❤️".repeat(Math.max(0,3-miss))+"🤍".repeat(Math.min(3,miss));
+      if(miss>=3)finish(false);
+    }
+  });
+  function finish(win){
+    over=true;clearInterval(timer);
+    var sec=Math.floor((Date.now()-t0)/1000);
+    var score=Math.max(10,100-miss*15-Math.max(0,sec-20));
+    var first=false,fast=false;
+    if(win){
+      if(S.best1===null||score>S.best1)S.best1=score;
+      first=giveBadge("wash");
+      if(sec<=25&&miss===0){giveBadge("fast");fast=true}
+      addXP(first?30:5,first?"洗手達人":"");confetti();
+    }
+    render();
+    $("#mBody").innerHTML='<div class="result"><div class="big" aria-hidden="true">'+(win?"🎉":"🥲")+'</div><h3>'+(win?"通關！"+score+" 分":"再試一次吧")+'</h3><p>'+(win?("用時 "+sec+" 秒，失誤 "+miss+" 次。"+(fast?" 解鎖「手腳俐落」徽章！":"")):"錯了 3 次。順序要記清楚喔。")+'</p><div class="mnemonic"><b>口訣：內、外、夾、弓、大、立、腕</b><br>'+STEPS.map(function(s,i){return (i+1)+". "+s[0]+"：" +s[1]}).join("<br>")+'</div><button class="btn" id="again">再玩一次</button></div>';
+    $("#again").addEventListener("click",washGame);$("#again").focus();
+  }
+}
+
+/* game 2: complaint scripts */
+var SC=[
+ {face:"😠",c:"「我等了快 15 分鐘，冰怎麼還沒來？」",o:[
+  {t:"「真的很抱歉讓您久等，我馬上幫您確認進度，也請師傅優先出餐。」",d:25,f:"先道歉，再給具體動作，客人會感覺被重視。"},
+  {t:"「現在客人比較多，要排隊喔。」",d:-25,f:"只講原因，沒有同理，容易火上加油。"},
+  {t:"「請您再等一下。」",d:0,f:"沒有說明和處理，客人不知道還要等多久。"}]},
+ {face:"😟",c:"「這碗冰裡面有一根頭髮！」",o:[
+  {t:"「這是不可能的啦，我們都有戴帽子。」",d:-30,f:"否認會讓客人更生氣，也可能漏掉真正的衛生問題。"},
+  {t:"「非常抱歉！我立刻幫您重做一碗，也會通知店長處理。」",d:25,f:"道歉、換新、回報店長，三件事都做到。"},
+  {t:"「我幫您把頭髮挑掉就好。」",d:-20,f:"食安問題不能湊合，一定要換新並回報。"}]},
+ {face:"🙁",c:"「這個比我想的還甜，可以換嗎？」",o:[
+  {t:"「沒問題，我幫您調整成微糖重做，下次也可以先告訴我們甜度。」",d:25,f:"先接受需求，再主動提供下次的解法。"},
+  {t:"「做好的不能換喔。」",d:-20,f:"規定可以說明，但要先給客人一個解決方式。"},
+  {t:"「那我加點冰塊給您。」",d:5,f:"有想辦法，但沒有問客人真正想要什麼。"}]},
+ {face:"😤",c:"「外送的冰少了一個配料，你們怎麼搞的？」",o:[
+  {t:"「請您跟外送平台反應。」",d:-25,f:"把問題推給別人，客人會覺得沒人負責。"},
+  {t:"「抱歉漏掉了！我們補送配料，或依平台流程幫您處理退款，您比較想要哪一種？」",d:25,f:"道歉後給選項，讓客人自己選。"},
+  {t:"「下次我們會注意。」",d:-5,f:"只有承諾未來，這次的問題沒有被解決。"}]},
+ {face:"🤨",c:"「怎麼比去年貴了？」",o:[
+  {t:"「是喔，我也不知道。」",d:-20,f:"不知道可以說，但要主動幫客人找答案。"},
+  {t:"「這是總部規定的，我們也沒辦法。」",d:-10,f:"聽起來像在推託，缺少同理。"},
+  {t:"「謝謝您的關心。因為食材成本調整，我們把用料和份量維持在同樣水準，您可以看看菜單上的說明。」",d:25,f:"感謝、說明原因、再給客人可以確認的依據。"}]}
+];
+function smileGame(){
+  var i=0,sat=50;
+  function show(){
+    var s=SC[i],opts=shuffle(s.o);
+    $("#mBody").innerHTML='<div class="stats"><span class="stat">第 '+(i+1)+' / 5 題</span><span class="stat">滿意度 <span id="sV">'+sat+'</span></span></div><div class="sat" aria-hidden="true"><i id="sB" style="width:'+sat+'%"></i></div><div class="face" id="fc" aria-hidden="true">'+s.face+'</div><div class="cust">'+s.c+'</div><div class="opts" id="oo">'+opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o.t+'</button>'}).join("")+'</div><div id="fbk" aria-live="polite"></div>';
+    $("#oo").addEventListener("click",function(e){
+      var b=e.target.closest(".opt");if(!b||b.disabled)return;
+      var o=opts[+b.dataset.k];
+      sat=Math.max(0,Math.min(100,sat+o.d));
+      $$(".opt").forEach(function(x,k){x.disabled=true;var dd=opts[k].d;x.classList.add(dd>=20?"good":(dd>=0?"mid":"bad"))});
+      $("#sB").style.width=sat+"%";$("#sV").textContent=sat;
+      $("#fc").textContent=o.d>=20?"😄":(o.d>=0?"😐":"😡");
+      $("#fbk").innerHTML='<div class="fb"><b>'+(o.d>=20?"好回應！":(o.d>=0?"還可以更好。":"這樣會讓客人更不滿。"))+'</b> '+o.f+'</div><div style="margin-top:12px;text-align:right"><button class="btn" id="nx" style="background:var(--orange);box-shadow:0 4px 0 #B8530A">'+(i<4?"下一題":"看結果")+'</button></div>';
+      $("#nx").focus();
+      $("#nx").addEventListener("click",function(){i++;if(i<5)show();else end()});
+    });
+  }
+  function end(){
+    var win=sat>=80,first=false;
+    if(S.best2===null||S.best2===undefined||sat>S.best2)S.best2=sat;
+    if(win){first=giveBadge("smile");addXP(first?30:5,first?"微笑天使":"");confetti()}else addXP(5,"練習獎勵");
+    render();
+    $("#mBody").innerHTML='<div class="result"><div class="big" aria-hidden="true">'+(win?"😇":"🙂")+'</div><h3>客人滿意度 '+sat+' 分</h3><p>'+(win?"太棒了，這就是最好的服務示範！":"差一點點。重點是先同理、再處理，最後給客人選擇。")+'</p><div class="mnemonic"><b>客訴處理口訣：聽、歉、辦、確認、報</b><br>傾聽客人說完，真心道歉，立刻處理，跟客人確認，最後回報店長。</div><button class="btn" id="again2" style="background:var(--orange);box-shadow:0 4px 0 #B8530A">再玩一次</button></div>';
+    $("#again2").addEventListener("click",smileGame);$("#again2").focus();
+  }
+  openModal("客訴話術選擇題","");show();
+}
+
+/* ---------- events ---------- */
+var PAGES={home:"首頁",map:"學習地圖",courses:"課程中心",games:"遊戲樂園",badges:"我的徽章"},curPage="";
+function routeId(){var h="";try{h=(location.hash||"").replace(/^#/,"")}catch(e){}return PAGES[h]?h:"home"}
+function showPage(id){
+  if(!PAGES[id])id="home";
+  if(id===curPage)return;
+  curPage=id;
+  $$("[data-page]").forEach(function(el){el.hidden=el.getAttribute("data-page").split(" ").indexOf(id)<0});
+  $$("#nav [data-go]").forEach(function(a){a.setAttribute("aria-current",String(a.dataset.go===id))});
+  document.title=(id==="home"?"":PAGES[id]+"｜")+"奇冰學院新人學習地圖";
+  if(id==="map")renderMap();
+  window.scrollTo(0,0);
+}
+function go(id){try{if(location.hash!=="#"+id)location.hash=id}catch(e){}showPage(id)}
+addEventListener("hashchange",function(){showPage(routeId())});
+document.addEventListener("click",function(e){var a=e.target.closest("a[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
+$("#nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.dataset.go)});
+function completeLesson(id){
+  if(S.done.indexOf(id)>-1){toast("這堂課已經完成了");return}
+  S.done.push(id);addXP(30,"完成一堂課");checkBadges();
+  confetti();render();
+}
+$("#todayBtn").addEventListener("click",function(e){if(e.currentTarget.dataset.id)completeLesson(e.currentTarget.dataset.id)});
+$("#lessonGrid").addEventListener("click",function(e){var b=e.target.closest("[data-lesson]");if(b)completeLesson(b.dataset.lesson)});
+$("#filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;renderLessons()});
+$("#collegeGrid").addEventListener("click",function(e){var b=e.target.closest("[data-col]");if(!b)return;filter=b.dataset.col;query="";$("#q").value="";renderLessons();go("courses")});
+$("#q").addEventListener("input",function(e){query=e.target.value.trim();if(query)filter="all";renderLessons()});
+$("#q").addEventListener("keydown",function(e){if(e.key==="Enter")go("courses")});
+$$(".chip[data-q]").forEach(function(c){c.addEventListener("click",function(){$("#q").value=c.dataset.q;query=c.dataset.q;filter="all";renderLessons();go("courses")})});
+$("#mapBox").addEventListener("click",function(e){var n=e.target.closest(".node");if(n)showDay(+n.dataset.day)});
+$("#mapBox").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var n=e.target.closest(".node");if(n){e.preventDefault();showDay(+n.dataset.day)}}});
+$$("[data-game]").forEach(function(b){b.addEventListener("click",function(){b.dataset.game==="wash"?washGame():smileGame()})});
+$("#dailyOpts").addEventListener("click",function(e){
+  var b=e.target.closest("[data-dq]");if(!b||b.disabled)return;
+  var q=DQ[dayIndex()],i=+b.dataset.dq;
+  if(i===q.a){S.daily=todayStr();addXP(10,"每日一題");confetti();render()}
+  else{b.classList.add("no");b.disabled=true;$("#dailyMsg").textContent="差一點，再選一次看看。"}
+});
+$("#reset").addEventListener("click",function(){if(window.__rc){S=blank();window.__rc=0;sel=null;render();toast("進度已重設")}else{window.__rc=1;toast("再按一次確認重設");setTimeout(function(){window.__rc=0},3000)}});
+showPage(routeId());
+var rt=0;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs($("#mapBox").clientWidth-mapW)>20)renderMap()},150)});
+})();
+</script>
+
+
+<div></div></body></html>
