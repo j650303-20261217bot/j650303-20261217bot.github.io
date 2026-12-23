@@ -440,7 +440,6 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot){hot.snapshot(function(){return S})}
 function start(d){S=(d&&d.done)?d:loadLS();render()}
-if(hot&&hot.ready){hot.ready(start)}else{start(null)}
 
 /* ---------- helpers ---------- */
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -746,6 +745,7 @@ $("#dailyOpts").addEventListener("click",function(e){
   else{b.classList.add("no");b.disabled=true;$("#dailyMsg").textContent="差一點，再選一次看看。"}
 });
 $("#reset").addEventListener("click",function(){if(window.__rc){S=blank();window.__rc=0;sel=null;render();toast("進度已重設")}else{window.__rc=1;toast("再按一次確認重設");setTimeout(function(){window.__rc=0},3000)}});
+if(hot&&hot.ready){hot.ready(start)}else{start(null)}
 showPage(routeId());
 var rt=0;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs($("#mapBox").clientWidth-mapW)>20)renderMap()},150)});
 })();
